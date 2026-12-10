@@ -1,5 +1,6 @@
 // Routes for /api/paintings and /api/painting/...
 const express = require('express');
+// Reference: object destructuring, e.g. const { paintings } = ... - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring
 const { paintings } = require('../data-provider');
 const { sendResults, checkYearRange } = require('../helpers');
 
@@ -11,6 +12,7 @@ router.get('/paintings', (req, res) => {
 });
 
 // GET /api/painting/gallery/:id - paintings in a gallery
+// Reference: route parameters (:id) and req.params - https://expressjs.com/en/guide/routing/#route-parameters
 router.get('/painting/gallery/:id', (req, res) => {
   const id = Number(req.params.id);
   const matches = paintings.filter((p) => p.gallery.galleryID === id);

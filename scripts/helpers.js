@@ -15,6 +15,7 @@ const sameText = (a, b) => a.toLowerCase() === b.toLowerCase();
 // Validates a min/max year pair from the URL.
 // Returns an error message, or null when the pair is valid.
 const checkYearRange = (min, max) => {
+  // Reference: Number.isNaN - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isNaN
   if (Number.isNaN(min) || Number.isNaN(max)) {
     return 'Years must be numbers';
   }

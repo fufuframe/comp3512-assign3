@@ -13,6 +13,28 @@ https://comp3512-assign3-r2jw.onrender.com
 
  it's on Render's free tier, so the first request after a period of inactivity can take up to a minute while the service wakes up.
 
+## Project Files
+
+| File | Purpose |
+|---|---|
+| `server.js` | where the app starts, connects the routes, listens for request |
+| `scripts/data-provider.js` | loads the json files on startup |
+| `scripts/helpers.js` | error handling |
+| `scripts/routes/paintings.js` | * handles painting data * |
+| `scripts/routes/artists.js` | * handles artists data * |
+| `scripts/routes/galleries.js` | * Handles gallery data* |
+
+
+
+## Design Notes
+1 I put the country first in the artists year route because that's how the test links are written, even though the route table puts it last.
+
+2 For the artists year search, an artist only counts if they were born and died inside the year range.
+
+3 If nothing matches, the API sends a 404 with a JSON message. If the year range is backwards, it sends a 400 with a JSON message.
+
+
+
 ## API Endpoints
 
 | Endpoint | Description |
@@ -29,23 +51,10 @@ https://comp3512-assign3-r2jw.onrender.com
 | `/api/galleries` | All galleries |
 | `/api/galleries/:country` | Galleries in that country (case-insensitive) |
 
-## Project Files
 
-| File | Purpose |
-|---|---|
-| `server.js` | where the app starts, connects the routes, listens for request |
-| `scripts/data-provider.js` | loads the json files on startup |
-| `scripts/helpers.js` | error handling |
-| `scripts/routes/paintings.js` | * handles painting data * |
-| `scripts/routes/artists.js` | * your description* |
-| `scripts/routes/galleries.js` | * Handles gallery data* |
 
-## Design Notes
-1 I put the country first in the artists year route because that's how the test links are written, even though the route table puts it last.
 
-2 For the artists year search, an artist only counts if they were born and died inside the year range.
 
-3 If nothing matches, the API sends a 404 with a JSON message. If the year range is backwards, it sends a 400 with a JSON message.
 ## Test Links
 - [/api/paintings](https://comp3512-assign3-r2jw.onrender.com/api/paintings)
 - [/api/painting/433](https://comp3512-assign3-r2jw.onrender.com/api/painting/433)
